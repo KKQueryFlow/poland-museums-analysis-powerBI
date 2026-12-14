@@ -1,5 +1,8 @@
 # Museums in Poland: Attendance Recovery After 2020
 
+*Polski skrót: analiza frekwencji w polskich muzeach w latach 2018-2025
+w podziale na województwa, na danych GUS (BDL), w Power BI.*
+
 **Question:** How did museum attendance recover across Polish voivodeships
 after the pandemic, and how does it relate to population and the number of museums?
 
