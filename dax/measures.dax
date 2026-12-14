@@ -1,0 +1,18 @@
+// Museum attendance in Poland: DAX measures
+// Model: dimensions Wojewodztwo, Lata; facts Zwiedzajacy, Muzea, Ludnosc
+
+// Population: returns a value only when exactly one year is selected,
+// because summing population across years double-counts residents
+Ludnosc = IF(HASONEVALUE(Lata[rok]), SUM(Ludnosc[wartosc]))
+
+// Number of museums including branches
+Liczba muzeow = SUM(Muzea[wartosc])
+
+// Museums per 100,000 residents
+Muzea na 100 tys. = DIVIDE([Liczba muzeow], [Ludnosc]) * 100000
+
+// Total number of visitors
+Liczba zwiedzajacych = SUM(Zwiedzajacy[wartosc])
+
+// Visitors per resident
+Zwiedzajacy na mieszkanca = DIVIDE([Liczba zwiedzajacych], [Ludnosc])
