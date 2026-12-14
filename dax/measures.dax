@@ -1,29 +1,29 @@
 // Museum attendance in Poland: DAX measures
-// Model: dimensions Wojewodztwo, Lata; facts Zwiedzajacy, Muzea, Ludnosc
+// Model: dimensions Voivodeships, Years; facts Visitors, Museums, Population
 
 // Population: returns a value only when exactly one year is selected,
 // because summing population across years double-counts residents
-Ludnosc = IF(HASONEVALUE(Lata[rok]), SUM(Ludnosc[wartosc]))
+Population = IF(HASONEVALUE(Years[Year]), SUM(Population[wartosc]))
 
 // Number of museums including branches
-Liczba muzeow = SUM(Muzea[wartosc])
+Museums = SUM(Museums[wartosc])
 
 // Museums per 100,000 residents
-Muzea na 100 tys. = DIVIDE([Liczba muzeow], [Ludnosc]) * 100000
+Museums per 100,000 = DIVIDE([Museums], [Population]) * 100000
 
 // Total number of visitors
-Liczba zwiedzajacych = SUM(Zwiedzajacy[wartosc])
+Visitors = SUM(Visitors[wartosc])
 
 // Visitors per resident
-Zwiedzajacy na mieszkanca = DIVIDE([Liczba zwiedzajacych], [Ludnosc])
+Visitors per capita = DIVIDE([Visitors], [Population])
 
 // Visitors in 2019, regardless of the selected year (baseline)
-Zwiedzajacy 2019 = CALCULATE([Liczba zwiedzajacych], Lata[rok] = 2019)
+Visitors 2019 = CALCULATE([Visitors], Years[Year] = 2019)
 
 // Recovery vs 2019: returns a value only when exactly one year is selected,
 // otherwise the ratio compares several years of data with a single baseline year
-Zwiedzajacy vs 2019 =
+Visitors vs 2019 =
 IF(
-    HASONEVALUE(Lata[rok]),
-    DIVIDE([Liczba zwiedzajacych], [Zwiedzajacy 2019]) - 1
+    HASONEVALUE(Years[Year]),
+    DIVIDE([Visitors], [Visitors 2019]) - 1
 )
