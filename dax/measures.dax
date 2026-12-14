@@ -16,3 +16,9 @@ Liczba zwiedzajacych = SUM(Zwiedzajacy[wartosc])
 
 // Visitors per resident
 Zwiedzajacy na mieszkanca = DIVIDE([Liczba zwiedzajacych], [Ludnosc])
+
+// Visitors in 2019, regardless of the selected year (baseline)
+Zwiedzajacy 2019 = CALCULATE([Liczba zwiedzajacych], Lata[rok] = 2019)
+
+// Recovery vs 2019: 0% = same as 2019, positive = above 2019
+Zwiedzajacy vs 2019 = DIVIDE([Liczba zwiedzajacych], [Zwiedzajacy 2019]) - 1
