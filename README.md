@@ -23,8 +23,7 @@ after the pandemic, and how does it relate to population and the number of museu
   Pomorskie has the most museums per 100,000 residents (4.4) but only about
   1.9 visitors per capita, well below Małopolskie (about 3.9). With 16 data
   points this is an observation, not a causal claim.
-- **Śląskie** has high attendance in absolute terms but one of the lowest
-  values per capita, because of its large population.
+- **Śląskie** has mid-ranking attendance in absolute terms (about 1.6M) but one of the lowest values per capita (about 0.4), because of its large population.
 
 ## Data
 
@@ -32,7 +31,7 @@ after the pandemic, and how does it relate to population and the number of museu
   (https://bdl.stat.gov.pl/api/v1/), no API key required
 - Variables: visitors 1243, museums incl. branches 1241, population 72305
 - Period: 2018-2025, 16 voivodeships
-- Retrieved: [12/11/2026]
+- Retrieved: 2026-12-11
 
 ## Method
 
