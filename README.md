@@ -1,13 +1,14 @@
 # Museums in Poland: Attendance Recovery After 2020
 
-*Polski skrót: analiza frekwencji w polskich muzeach w latach 2018-2025
-w podziale na województwa, na danych GUS (BDL), w Power BI.*
-
 **Question:** How did museum attendance recover across Polish voivodeships
 after the pandemic, and how does it relate to population and the number of museums?
 
 ![Overview](docs/screenshots/overview.png)
 ![Recovery vs 2019](docs/screenshots/recovery.png)
+
+## Report Deliverables
+* **[Full Report (PDF)](docs/report/museums-report.pdf)** – complete static export of all dashboard pages.
+* **[Power BI File (.pbix)](powerBI/muzea_en.pbix)** – source file with data model, Power Query ETL, and DAX measures.
 
 ## Key findings
 
