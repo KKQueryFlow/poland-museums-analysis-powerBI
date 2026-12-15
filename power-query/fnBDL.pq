@@ -1,3 +1,6 @@
+// Fetches one BDL variable for all voivodeships, 2018-2025
+// Usage: fnBDL("1243") = visitors, "1241" = museums, "72305" = population
+
 let
     Source = (zmienna as text) as table =>
 let
