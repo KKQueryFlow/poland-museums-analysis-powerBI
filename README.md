@@ -62,4 +62,4 @@ after the pandemic, and how does it relate to population and the number of museu
 
 ## Tools
 
-Power BI Desktop, Power Query (M), DAX
+Power BI Desktop, Power Query (M), DAX, SQLite
