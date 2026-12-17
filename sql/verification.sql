@@ -1,3 +1,6 @@
+-- Validation queries verifying Power Query (.pq) transformations and SQLite import integrity
+-- Checks row counts, key 2025 metrics, per-capita ratios, and growth vs. 2019
+
 -- Verify row counts against Power Query (.pq) source tables
 SELECT COUNT(*) FROM Visitors;       
 SELECT COUNT(*) FROM Museums;        
