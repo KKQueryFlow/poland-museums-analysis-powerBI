@@ -43,6 +43,9 @@ after the pandemic, and how does it relate to population and the number of museu
    change versus 2019
 4. Totals cross-checked against figures published by GUS
    (details in `docs/decisions.md`)
+5. Power Query output and key metrics independently verified in SQLite
+   (`sql/verification.sql`): row counts, 2025 totals, per-capita ratios,
+   and growth vs. 2019
 
 ## Limitations
 
@@ -55,10 +58,11 @@ after the pandemic, and how does it relate to population and the number of museu
 
 ## Repository
 
-- `report/` Power BI report
-- `dax/` measures
-- `power-query/` data import function
-- `docs/` decision log and screenshots
+- `powerBI/` Power BI source file (`muzea_en.pbix`)
+- `power-query/` custom data import function (`fnBDL.pq`)
+- `dax/` DAX measures (`measures.dax`)
+- `sql/` SQLite validation queries (`verification.sql`)
+- `docs/` decision log (`decisions.md`), PDF report export (`report/`), and screenshots (`screenshots/`)
 
 ## Tools
 
