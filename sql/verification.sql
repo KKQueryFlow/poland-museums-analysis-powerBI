@@ -1,0 +1,38 @@
+SELECT COUNT(*) FROM Visitors;       -- expected 128
+SELECT COUNT(*) FROM Museums;        -- expected 128
+SELECT COUNT(*) FROM Population;     -- expected 128
+SELECT COUNT(*) FROM Voivodeships;   -- expected 16
+PRAGMA table_info(Voivodeships);     -- shows the real column names
+-- 1. National visitors in 2025 (expected 46,242,767)
+SELECT SUM(CAST(wartosc AS INTEGER)) AS visitors_2025
+FROM Visitors
+WHERE rok = '2025';
+-- 2. Museums in 2025 (expected 994)
+SELECT SUM(CAST(wartosc AS INTEGER)) AS museums_2025
+FROM Museums
+WHERE rok = '2025';
+-- 3. Visitors per capita by voivodeship, 2025 (Małopolskie about 3.84 at the top)
+SELECT v.Voivodeship,
+       ROUND(1.0 * CAST(vis.wartosc AS INTEGER) / CAST(pop.wartosc AS INTEGER), 2) AS visitors_per_capita
+FROM Visitors vis
+JOIN Population pop
+  ON pop.id_jednostki = vis.id_jednostki AND pop.rok = vis.rok
+JOIN Voivodeships v
+  ON v.id_jednostki = vis.id_jednostki
+WHERE vis.rok = '2025'
+ORDER BY visitors_per_capita DESC;
+-- 4. Change vs 2019 by voivodeship, 2025 (Warmińsko-Mazurskie and Wielkopolskie about +35%)
+SELECT v.Voivodeship,
+       ROUND(100.0 * (CAST(a.wartosc AS INTEGER) * 1.0 / CAST(b.wartosc AS INTEGER) - 1), 1) AS pct_vs_2019
+FROM Visitors a
+JOIN Visitors b
+  ON b.id_jednostki = a.id_jednostki AND b.rok = '2019'
+JOIN Voivodeships v
+  ON v.id_jednostki = a.id_jednostki
+WHERE a.rok = '2025'
+ORDER BY pct_vs_2019 DESC;
+-- 5. National change vs 2019 (expected about +14.98%)
+SELECT ROUND(100.0 * (
+         SUM(CASE WHEN rok = '2025' THEN CAST(wartosc AS INTEGER) END) * 1.0
+       / SUM(CASE WHEN rok = '2019' THEN CAST(wartosc AS INTEGER) END) - 1), 2) AS pct_vs_2019
+FROM Visitors;
