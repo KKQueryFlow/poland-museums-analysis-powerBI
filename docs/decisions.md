@@ -13,6 +13,7 @@
 - Museums 2025 = 994, matching GUS exactly.
 - Population 2023 = 37.6M (order of magnitude check; reference date not yet
   verified).
+- Visitors per capita and change vs 2019 recomputed in SQLite; results match the DAX measures.
 
 ## Modelling decisions
 - Unit IDs (e.g. 011200000000) stored as text, otherwise the leading zero
